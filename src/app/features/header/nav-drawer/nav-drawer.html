@@ -1,0 +1,71 @@
+<hlm-sheet side="right">
+  <button
+    hlmBtn
+    hlmSheetTrigger
+    variant="ghost"
+    size="icon-lg"
+    aria-label="Open navigation"
+    class="text-white transition-all duration-200 hover:scale-105 hover:bg-white/10 hover:text-white active:scale-95"
+  >
+    <ng-icon
+      name="lucideTextAlignJustify"
+      color="white"
+      class="[--ng-icon__size:1.25rem] md:[--ng-icon__size:1.50rem] lg:[--ng-icon__size:1.50rem]"
+    />
+  </button>
+
+  <hlm-sheet-content
+    *hlmSheetPortal="let ctx"
+    [showCloseButton]="false"
+    class="w-72 bg-linear-to-b border-l-0! from-[#3f0d12] to-[#a3363d] text-white sm:w-80 sm:max-w-none"
+  >
+    <hlm-sheet-header class="flex-row items-center justify-between gap-4 text-left pr-2 sm:pr-4">
+      <h1 class="m-0 text-2xl font-bold text-white md:text-3xl lg:text-4xl">
+        <span class="font-[Lobster] font-normal">Sha</span>
+        <span class="ml-1 text-xl text-[#F2B544] md:text-2xl lg:text-3xl"> SIOMAI </span>
+      </h1>
+
+      <button
+        hlmBtn
+        hlmSheetClose
+        type="button"
+        variant="ghost"
+        size="icon-lg"
+        aria-label="Close navigation"
+        class="text-white transition-all ml-auto shrink-0 duration-200 hover:scale-105 hover:bg-white/10 hover:text-white active:scale-95"
+      >
+        <ng-icon
+          name="lucideX"
+          color="white"
+          class="[--ng-icon__size:1.25rem] md:[--ng-icon__size:1.50rem] lg:[--ng-icon__size:1.50rem]"
+        />
+      </button>
+    </hlm-sheet-header>
+
+    <nav
+      aria-label="Store navigation"
+      class="mt-6 flex flex-col gap-2 text-lg sm:text-2xl md:text-2xl lg:text-2xl"
+    >
+      <a
+        href="#home"
+        class="rounded-md px-6 py-3 transition-colors hover:bg-white/10 hover:text-[#F2B544]"
+        >Home</a
+      >
+      <a
+        href="#menu"
+        class="rounded-md px-6 py-3 transition-colors hover:bg-white/10 hover:text-[#F2B544]"
+        >Menu</a
+      >
+      <a
+        href="#location"
+        class="rounded-md px-6 py-3 transition-colors hover:bg-white/10 hover:text-[#F2B544]"
+        >Location</a
+      >
+      <a
+        href="#contact"
+        class="rounded-md px-6 py-3 transition-colors hover:bg-white/10 hover:text-[#F2B544]"
+        >Contact</a
+      >
+    </nav>
+  </hlm-sheet-content>
+</hlm-sheet>
