@@ -1,0 +1,75 @@
+<section
+  id="home"
+  aria-labelledby="landing-intro-title"
+  class="relative isolate overflow-hidden bg-[#4A0105] text-white sm:min-h-[65vh]"
+>
+  <!-- Mobile background: enlarged and shifted so the logo is centered -->
+  <div
+    aria-hidden="true"
+    class="mt-12 h-73 w-full bg-right bg-no-repeat sm:hidden"
+    style="background-image: url('gemini_generated_Image_sha_siomai.png'); background-size: 150%"
+  ></div>
+
+  <!-- Desktop background: right side -->
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 z-0 hidden lg:block"
+    style="
+      background-image: url('gemini_generated_Image_sha_siomai.png');
+      background-position: right 70px center;
+      background-size: contain;
+      background-repeat: no-repeat;
+    "
+  ></div>
+
+  <!-- sm md : right side -->
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 z-0 hidden lg:hidden sm:block md:block"
+    style="
+      background-image: url('gemini_generated_Image_sha_siomai.png');
+      background-position: 400% center;
+      background-size: contain;
+      background-repeat: no-repeat;
+    "
+  ></div>
+
+  <!-- Content -->
+  <div
+    class="relative z-10 mx-auto flex w-full max-w-[1600px] items-center justify-center px-5 pt-2 pb-16 sm:min-h-[65vh] sm:justify-start sm:py-20 lg:py-24"
+  >
+    <div class="w-full max-w-2xl text-center sm:ms-5 md:ms-5 sm:text-left lg:ms-14">
+      <h2
+        id="landing-intro-title"
+        class="text-4xl font-extrabold leading-tight sm:mb-0 lg:mb-0 sm:text-6xl lg:text-7xl"
+      >
+        <span class="block font-[Lobster] font-normal text-gold">Sarap na,</span>
+        abot-kaya!
+      </h2>
+
+      <div class="mx-auto mt-5 h-1 w-24 lg:w-95 rounded-full bg-gold sm:mx-0"></div>
+
+      <p
+        class="mx-auto mt-6 max-w-xl text-base leading-7 text-white/90 sm:mx-0 sm:text-lg sm:leading-8 lg:text-xl"
+      >
+        Discover Sha Siomai and find your favorite from our menu.
+      </p>
+
+      <div class="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-start">
+        <a
+          href="#menu"
+          class="w-full rounded-full bg-gold px-7 py-3.5 text-center font-bold text-[#3f0d12] transition hover:scale-105 hover:bg-[#ffd06b] sm:w-auto"
+        >
+          See Siomai Menu
+        </a>
+
+        <a
+          href="#contact"
+          class="w-full rounded-full border border-white/50 bg-white/5 px-7 py-3.5 text-center font-bold text-white transition hover:bg-white/10 sm:w-auto"
+        >
+          Order Now
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
