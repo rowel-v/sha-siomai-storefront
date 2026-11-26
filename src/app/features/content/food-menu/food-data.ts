@@ -1,9 +1,8 @@
-export type FoodCategories =
-  'MEAL_SETS' | 'SPECIALTY_SIOMAI' | 'REGULAR_SIOMAI' | 'RICE' | 'DRINKS';
+type FoodCategories = 'MEAL_SETS' | 'SPECIALTY_SIOMAI' | 'REGULAR_SIOMAI' | 'RICE' | 'DRINKS';
 
-export type FoodSize = 'SMALL' | 'MEDIUM' | 'LARGE';
+type FoodSize = 'SMALL' | 'MEDIUM' | 'LARGE';
 
-export interface Variant {
+interface FoodVariant {
   size?: FoodSize; // Size label. Omit for items with only one version.
   price: number;
   images: string[];
@@ -15,11 +14,11 @@ export interface Variant {
  * A single product on the menu. Each item has at least one variant,
  * and the card lets the customer switch between them.
  */
-export interface FoodItem {
+interface FoodItem {
   id: number;
   name: string;
   category: FoodCategories;
-  variants: Variant[]; // Versions of this item. Use one entry for single-price items.
+  variants: FoodVariant[]; // Versions of this item. Use one entry for single-price items.
   isPopular?: boolean;
 }
 
@@ -77,7 +76,11 @@ const japaneseSiomai: FoodItem = {
   variants: [
     {
       servingDescription: '1 pc',
-      images: [],
+      images: [
+        'food-menu/japanese-siomai/japanese_siomai_1.jpg',
+        'food-menu/japanese-siomai/japanese_siomai_2.jpg',
+        'food-menu/japanese-siomai/japanese_siomai_3.jpg',
+      ],
       price: 12,
       available: true,
     },
@@ -92,7 +95,11 @@ const bigChickenSiomai: FoodItem = {
   variants: [
     {
       servingDescription: '1 pc',
-      images: [],
+      images: [
+        'food-menu/big-chicken-siomai/big_chicken_siomai_1.jpg',
+        'food-menu/big-chicken-siomai/big_chicken_siomai_2.jpg',
+        'food-menu/big-chicken-siomai/big_chicken_siomai_3.jpg',
+      ],
       price: 10,
       available: true,
     },
@@ -101,14 +108,18 @@ const bigChickenSiomai: FoodItem = {
 };
 
 // -----------------REGULAR-SIOMAI-------------------
-const bigSiomai: FoodItem = {
+const bigPorkSiomai: FoodItem = {
   id: 6,
-  name: 'Big Siomai',
+  name: 'Big Pork Siomai',
   category: 'REGULAR_SIOMAI',
   variants: [
     {
       servingDescription: '1 pc',
-      images: [],
+      images: [
+        'food-menu/big-pork-siomai/big_pork_siomai_1.jpg',
+        'food-menu/big-pork-siomai/big_pork_siomai_2.jpg',
+        'food-menu/big-pork-siomai/big_pork_siomai_3.jpg',
+      ],
       price: 10,
       available: true,
     },
@@ -123,7 +134,11 @@ const dimsumSiomai: FoodItem = {
   variants: [
     {
       servingDescription: '1 pc',
-      images: [],
+      images: [
+        'food-menu/dimsum-siomai/dimsum_siomai_1.jpg',
+        'food-menu/dimsum-siomai/dimsum_siomai_2.jpg',
+        'food-menu/dimsum-siomai/dimsum_siomai_3.jpg',
+      ],
       price: 5,
       available: true,
     },
@@ -171,14 +186,17 @@ const palamig: FoodItem = {
   isPopular: true,
 };
 
-const foodItems: FoodItem[] = [
+const foodItemsData: FoodItem[] = [
   set1,
   set2,
   set3,
   japaneseSiomai,
   bigChickenSiomai,
-  bigSiomai,
+  bigPorkSiomai,
   dimsumSiomai,
   javaRice,
   palamig,
 ];
+
+export type { FoodCategories, FoodSize, FoodItem, FoodVariant };
+export { foodItemsData };

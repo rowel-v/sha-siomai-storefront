@@ -1,1 +1,146 @@
-<p>food-menu works!</p>
+<section class="bg-[#7A1E24] text-white">
+  <article class="bg-[#640007] pt-14 sm:pt-24 lg:pt-24">
+    <div class="flex flex-col items-center">
+      <h2
+        class="font-[lobster] text-gold text-3xl font-normal leading-tight sm:text-5xl lg:text-6xl"
+      >
+        Our Siomai Menu
+      </h2>
+    </div>
+
+    <div class="h-10"></div>
+
+    <hlm-tabs tab="meal-sets" class="mx-auto block w-full max-w-300">
+      <div
+        class="overflow-x-auto overscroll-x-contain scrollbar-none [&::-webkit-scrollbar]:hidden"
+      >
+        <hlm-tabs-list
+          class="h-14! w-max min-w-full flex-nowrap justify-center gap-2 rounded-full border border-white/10 bg-black/20 p-1 shadow-inner"
+        >
+          <button
+            hlmTabsTrigger="meal-sets"
+            class="h-full min-w-max rounded-full px-4 font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-gold data-active:bg-gold data-active:hover:bg-gold data-active:hover:text-[#3f0d12] data-active:text-[#3f0d12] data-active:shadow-md cursor-pointer sm:px-6 sm:text-lg"
+          >
+            Meal Sets
+          </button>
+          <button
+            hlmTabsTrigger="specialty-siomai"
+            class="h-full min-w-max rounded-full px-4 font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-gold data-active:bg-gold data-active:hover:bg-gold data-active:hover:text-[#3f0d12] data-active:text-[#3f0d12] data-active:shadow-md cursor-pointer sm:px-6 sm:text-lg"
+          >
+            Specialty Siomai
+          </button>
+          <button
+            hlmTabsTrigger="regular-siomai"
+            class="h-full min-w-max rounded-full px-4 font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-gold data-active:bg-gold data-active:hover:bg-gold data-active:hover:text-[#3f0d12] data-active:text-[#3f0d12] data-active:shadow-md cursor-pointer sm:px-6 sm:text-lg"
+          >
+            Regular Siomai
+          </button>
+          <button
+            hlmTabsTrigger="rice"
+            class="h-full min-w-max rounded-full px-4 font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-gold data-active:bg-gold data-active:hover:bg-gold data-active:hover:text-[#3f0d12] data-active:text-[#3f0d12] data-active:shadow-md cursor-pointer sm:px-6 sm:text-lg"
+          >
+            Rice
+          </button>
+          <button
+            hlmTabsTrigger="drinks"
+            class="h-full min-w-max rounded-full px-4 font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-gold data-active:bg-gold data-active:hover:bg-gold data-active:hover:text-[#3f0d12] data-active:text-[#3f0d12] data-active:shadow-md cursor-pointer sm:px-6 sm:text-lg"
+          >
+            Drinks
+          </button>
+        </hlm-tabs-list>
+      </div>
+
+      <!--Meal Sets-->
+      <div
+        hlmTabsContent="meal-sets"
+        class="grid justify-center gap-8 pt-12 grid-cols-[repeat(auto-fit,minmax(16rem,20rem))]"
+      >
+        @for (meal_set of meal_sets; track meal_set.id) {
+          <button
+            class="block w-full max-w-[20rem] cursor-pointer border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-gold"
+          >
+            <app-food-item-card [food]="meal_set" />
+          </button>
+
+          <hlm-dialog>
+            <button
+              hlmDialogTrigger
+              class="block w-full max-w-[20rem] cursor-pointer border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-gold"
+            >
+              <app-food-item-card [food]="meal_set" />
+            </button>
+
+            <hlm-dialog-content *hlmDialogPortal="let ctx" class="sm:max-w-sm">
+              <hlm-dialog-header>
+                <h3 hlmDialogTitle>Sticky Footer</h3>
+                <p hlmDialogDescription>
+                  This dialog has a sticky footer that stays visible while the content scrolls.
+                </p>
+              </hlm-dialog-header>
+              <div class="no-scrollbar -mx-4 max-h-[50vh] overflow-y-auto px-4"></div>
+              <hlm-dialog-footer>
+                <button hlmBtn variant="outline" hlmDialogClose>Close</button>
+              </hlm-dialog-footer>
+            </hlm-dialog-content>
+          </hlm-dialog>
+        }
+      </div>
+
+      <!--Specialty Siomai-->
+      <div
+        hlmTabsContent="specialty-siomai"
+        class="grid justify-center gap-8 pt-12 grid-cols-[repeat(auto-fit,minmax(16rem,20rem))]"
+      >
+        @for (specialty_siomai of specialty_siomais; track specialty_siomai.id) {
+          <button
+            class="block w-full max-w-[20rem] cursor-pointer border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-gold"
+          >
+            <app-food-item-card [food]="specialty_siomai" />
+          </button>
+        }
+      </div>
+
+      <!--Regular Siomai-->
+      <div
+        hlmTabsContent="regular-siomai"
+        class="grid justify-center gap-8 pt-12 grid-cols-[repeat(auto-fit,minmax(16rem,20rem))]"
+      >
+        @for (regular_siomai of regular_siomais; track regular_siomai.id) {
+          <button
+            class="block w-full max-w-[20rem] cursor-pointer border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-gold"
+          >
+            <app-food-item-card [food]="regular_siomai" />
+          </button>
+        }
+      </div>
+
+      <!--Rice-->
+      <div
+        hlmTabsContent="rice"
+        class="grid justify-center gap-8 pt-12 grid-cols-[repeat(auto-fit,minmax(16rem,20rem))]"
+      >
+        @for (rice of rices; track rice.id) {
+          <button
+            class="block w-full max-w-[20rem] cursor-pointer border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-gold"
+          >
+            <app-food-item-card [food]="rice" />
+          </button>
+        }
+      </div>
+
+      <!--Drinks-->
+      <div
+        hlmTabsContent="drinks"
+        class="grid justify-center gap-8 pt-12 grid-cols-[repeat(auto-fit,minmax(16rem,20rem))]"
+      >
+        @for (drink of drinks; track drink.id) {
+          <button
+            class="block w-full max-w-[20rem] cursor-pointer border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-gold"
+          >
+            <app-food-item-card [food]="drink" />
+          </button>
+        }
+      </div>
+    </hlm-tabs>
+  </article>
+</section>
