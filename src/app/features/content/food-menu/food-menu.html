@@ -3,7 +3,7 @@
     <div class="flex flex-col items-center">
       <h2
         id="menu-title"
-        class="font-[lobster] text-gold text-3xl font-normal leading-tight sm:text-5xl lg:text-6xl"
+        class="text-gold font-[lobster] text-3xl leading-tight font-normal sm:text-5xl lg:text-6xl"
       >
         Our Siomai Menu
       </h2>
@@ -13,38 +13,38 @@
 
     <hlm-tabs tab="meal-sets" class="mx-auto block w-full max-w-300">
       <div
-        class="overflow-x-auto overscroll-x-contain scrollbar-none [&::-webkit-scrollbar]:hidden"
+        class="scrollbar-none overflow-x-auto overscroll-x-contain [&::-webkit-scrollbar]:hidden"
       >
         <hlm-tabs-list
           class="h-14! w-max min-w-full flex-nowrap justify-center gap-2 rounded-full border border-white/10 bg-black/20 p-1 shadow-inner"
         >
           <button
             hlmTabsTrigger="meal-sets"
-            class="h-full min-w-max rounded-full px-4 font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-gold data-active:bg-gold data-active:hover:bg-gold data-active:hover:text-[#3f0d12] data-active:text-[#3f0d12] data-active:shadow-md cursor-pointer sm:px-6 sm:text-lg"
+            class="focus-visible:ring-gold data-active:bg-gold data-active:hover:bg-gold h-full min-w-max cursor-pointer rounded-full px-4 font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 data-active:text-[#3f0d12] data-active:shadow-md data-active:hover:text-[#3f0d12] sm:px-6 sm:text-lg"
           >
             Meal Sets
           </button>
           <button
             hlmTabsTrigger="specialty-siomai"
-            class="h-full min-w-max rounded-full px-4 font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-gold data-active:bg-gold data-active:hover:bg-gold data-active:hover:text-[#3f0d12] data-active:text-[#3f0d12] data-active:shadow-md cursor-pointer sm:px-6 sm:text-lg"
+            class="focus-visible:ring-gold data-active:bg-gold data-active:hover:bg-gold h-full min-w-max cursor-pointer rounded-full px-4 font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 data-active:text-[#3f0d12] data-active:shadow-md data-active:hover:text-[#3f0d12] sm:px-6 sm:text-lg"
           >
             Specialty Siomai
           </button>
           <button
             hlmTabsTrigger="regular-siomai"
-            class="h-full min-w-max rounded-full px-4 font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-gold data-active:bg-gold data-active:hover:bg-gold data-active:hover:text-[#3f0d12] data-active:text-[#3f0d12] data-active:shadow-md cursor-pointer sm:px-6 sm:text-lg"
+            class="focus-visible:ring-gold data-active:bg-gold data-active:hover:bg-gold h-full min-w-max cursor-pointer rounded-full px-4 font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 data-active:text-[#3f0d12] data-active:shadow-md data-active:hover:text-[#3f0d12] sm:px-6 sm:text-lg"
           >
             Regular Siomai
           </button>
           <button
             hlmTabsTrigger="rice"
-            class="h-full min-w-max rounded-full px-4 font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-gold data-active:bg-gold data-active:hover:bg-gold data-active:hover:text-[#3f0d12] data-active:text-[#3f0d12] data-active:shadow-md cursor-pointer sm:px-6 sm:text-lg"
+            class="focus-visible:ring-gold data-active:bg-gold data-active:hover:bg-gold h-full min-w-max cursor-pointer rounded-full px-4 font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 data-active:text-[#3f0d12] data-active:shadow-md data-active:hover:text-[#3f0d12] sm:px-6 sm:text-lg"
           >
             Rice
           </button>
           <button
             hlmTabsTrigger="drinks"
-            class="h-full min-w-max rounded-full px-4 font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-gold data-active:bg-gold data-active:hover:bg-gold data-active:hover:text-[#3f0d12] data-active:text-[#3f0d12] data-active:shadow-md cursor-pointer sm:px-6 sm:text-lg"
+            class="focus-visible:ring-gold data-active:bg-gold data-active:hover:bg-gold h-full min-w-max cursor-pointer rounded-full px-4 font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 data-active:text-[#3f0d12] data-active:shadow-md data-active:hover:text-[#3f0d12] sm:px-6 sm:text-lg"
           >
             Drinks
           </button>
@@ -54,7 +54,7 @@
       <!--Meal Sets-->
       <div
         hlmTabsContent="meal-sets"
-        class="grid justify-center gap-8 pt-12 grid-cols-[repeat(auto-fit,minmax(16rem,20rem))]"
+        class="grid grid-cols-[repeat(auto-fit,minmax(16rem,20rem))] justify-center gap-8 pt-12"
       >
         @for (meal_set of meal_sets; track meal_set.id) {
           <app-food-item-details-dialog [food]="meal_set" />
@@ -64,7 +64,7 @@
       <!--Specialty Siomai-->
       <div
         hlmTabsContent="specialty-siomai"
-        class="grid justify-center gap-8 pt-12 grid-cols-[repeat(auto-fit,minmax(16rem,20rem))]"
+        class="grid grid-cols-[repeat(auto-fit,minmax(16rem,20rem))] justify-center gap-8 pt-12"
       >
         @for (specialty_siomai of specialty_siomais; track specialty_siomai.id) {
           <app-food-item-details-dialog [food]="specialty_siomai" />
@@ -74,7 +74,7 @@
       <!--Regular Siomai-->
       <div
         hlmTabsContent="regular-siomai"
-        class="grid justify-center gap-8 pt-12 grid-cols-[repeat(auto-fit,minmax(16rem,20rem))]"
+        class="grid grid-cols-[repeat(auto-fit,minmax(16rem,20rem))] justify-center gap-8 pt-12"
       >
         @for (regular_siomai of regular_siomais; track regular_siomai.id) {
           <app-food-item-details-dialog [food]="regular_siomai" />
@@ -84,7 +84,7 @@
       <!--Rice-->
       <div
         hlmTabsContent="rice"
-        class="grid justify-center gap-8 pt-12 grid-cols-[repeat(auto-fit,minmax(16rem,20rem))]"
+        class="grid grid-cols-[repeat(auto-fit,minmax(16rem,20rem))] justify-center gap-8 pt-12"
       >
         @for (rice of rices; track rice.id) {
           <app-food-item-details-dialog [food]="rice" />
@@ -94,7 +94,7 @@
       <!--Drinks-->
       <div
         hlmTabsContent="drinks"
-        class="grid justify-center gap-8 pt-12 grid-cols-[repeat(auto-fit,minmax(16rem,20rem))]"
+        class="grid grid-cols-[repeat(auto-fit,minmax(16rem,20rem))] justify-center gap-8 pt-12"
       >
         @for (drink of drinks; track drink.id) {
           <app-food-item-details-dialog [food]="drink" />

@@ -4,8 +4,20 @@
   </div>
 
   <main class="flex-1 bg-[#7A1E24] text-white">
-    <app-landing-intro />
-    <app-food-menu />
+    <!-- Landing hero section. -->
+    <app-landing-intro appScrollReveal />
+
+    <!-- Food menu section. -->
+    <app-food-menu appScrollReveal />
+
+    <!-- Store location-->
+    <app-location appScrollReveal />
+
+    <!-- just line -->
+    <div class="h-px w-full bg-[#551519]" aria-hidden="true"></div>
+
+    <!-- Contact details -->
+    <app-contact appScrollReveal />
   </main>
 
   <app-footer />

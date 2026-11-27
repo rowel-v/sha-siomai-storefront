@@ -1,15 +1,23 @@
 <hlm-card
-  class="relative mx-auto w-full max-w-[16rem] gap-1! border border-gold bg-[#640007] pt-0! pb-0! transition-transform hover:scale-[1.02] active:scale-[1.02] sm:max-w-sm"
+  class="border-gold relative mx-auto w-full max-w-[16rem] gap-1! border bg-[#640007] pt-0! pb-0! transition-transform hover:scale-[1.02] active:scale-[1.02] sm:max-w-sm"
 >
-  <img
-    [src]="food().variants[0].images[0]"
-    [alt]="food().name"
-    class="relative aspect-video w-full object-cover"
-  />
+  @if (food().variants[0].images.length > 0) {
+    <img
+      [src]="food().variants[0].images[0]"
+      [alt]="food().name"
+      class="relative aspect-video w-full object-cover"
+    />
+  } @else {
+    <div
+      class="text-gold/80 grid aspect-video place-items-center rounded-lg bg-[#7A1E24] text-sm font-medium"
+    >
+      Photo coming soon
+    </div>
+  }
 
   <hlm-card-footer class="w-full justify-center px-3 py-3!">
     <div
-      class="flex w-full items-center justify-center gap-4 font-[lobster] text-lg font-medium text-gold sm:text-[22px]"
+      class="text-gold flex w-full items-center justify-center gap-4 font-[lobster] text-lg font-medium sm:text-[22px]"
     >
       <span> {{ food().name }}</span>
       <span>₱{{ food().variants[0].price }} </span>

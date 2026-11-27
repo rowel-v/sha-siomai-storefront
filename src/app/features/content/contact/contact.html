@@ -1,0 +1,107 @@
+<section
+  id="contact"
+  aria-labelledby="contact-title"
+  class="scroll-mt-24 bg-[#4A0105] px-4 py-16 text-white sm:px-6 lg:px-8 lg:py-24"
+>
+  <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+    <div>
+      <p class="text-gold text-sm font-semibold tracking-[0.2em] uppercase">Say hello</p>
+      <h2 id="contact-title" class="text-gold mt-3 font-[Lobster] text-4xl font-normal sm:text-5xl">
+        Reach out
+      </h2>
+      <p class="mt-4 max-w-xl text-base leading-7 text-white/70 sm:text-lg">
+        Need more info? Reach out to Sha on Facebook or by phone.
+      </p>
+      <!--not show in mobile this button-->
+      <div class="mt-7 hidden flex-wrap gap-3 sm:flex">
+        <a
+          href="#menu"
+          class="bg-gold focus-visible:outline-gold inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold text-[#3f0d12] transition-colors hover:bg-[#ffd16a] focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          Browse menu
+          <ng-icon name="lucideArrowUpRight" />
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="border-gold/40 relative w-full max-w-150 overflow-hidden rounded-3xl border bg-[#640007] p-6 shadow-xl sm:p-8"
+    >
+      <div
+        aria-hidden="true"
+        class="absolute -top-16 -right-12 size-48 rounded-full bg-[#9c000a]/40 blur-3xl"
+      ></div>
+
+      <div class="relative">
+        <p class="text-sm font-semibold text-white/55">We’re just a message or call away.</p>
+        <!--line style-->
+        <div class="from-gold/60 via-gold/20 my-5 h-px bg-linear-to-r to-transparent"></div>
+
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <!--facebook-->
+          <a
+            href="https://www.messenger.com/t/61587267627672"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit Big siomai ni Sha on Facebook"
+            class="group hover:border-gold/50 focus-visible:outline-gold flex min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <span class="grid size-10 shrink-0 place-items-center rounded-full bg-[#1877F2]">
+              <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true">
+                <path
+                  d="M13.5 21.8v-8.1h2.7l.4-3.2h-3.1V8.4c0-.9.3-1.5 1.6-1.5h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5v3.2h2.7v8.1h3.3z"
+                  fill="white"
+                />
+              </svg>
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-xs font-semibold tracking-wider text-white/55 uppercase">
+                Facebook
+              </span>
+              <span
+                class="group-hover:text-gold mt-1 block truncate text-sm font-semibold text-white transition-colors"
+              >
+                Big siomai ni Sha
+              </span>
+            </span>
+            <span
+              class="text-gold/70 text-lg transition-transform group-hover:translate-x-1"
+              aria-hidden="true"
+            >
+              ↗
+            </span>
+          </a>
+
+          <!--contact number-->
+          <a
+            href="tel:639677447738"
+            aria-label="Call Sha at 09677 447 738"
+            class="group hover:border-gold/50 focus-visible:outline-gold flex min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <span
+              class="text-gold grid size-10 shrink-0 place-items-center rounded-full bg-[#9c000a]"
+            >
+              <ng-icon name="lucidePhone" class="size-5" aria-hidden="true" />
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-xs font-semibold tracking-wider text-white/55 uppercase">
+                Call or text
+              </span>
+              <span
+                class="group-hover:text-gold mt-1 block truncate text-sm font-semibold text-white transition-colors"
+              >
+                09677 447 738
+              </span>
+            </span>
+            <span
+              class="text-gold/70 text-lg transition-transform group-hover:translate-x-1"
+              aria-hidden="true"
+            >
+              →
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

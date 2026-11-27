@@ -2,7 +2,7 @@
   <button
     type="button"
     hlmDialogTrigger
-    class="block w-full max-w-[20rem] cursor-pointer border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-gold"
+    class="focus-visible:outline-gold block w-full max-w-[20rem] cursor-pointer border-0 bg-transparent p-0 text-left focus-visible:outline-2"
   >
     <app-food-item-card class="block w-full" [food]="food()" />
   </button>
@@ -10,7 +10,7 @@
   <hlm-dialog-content
     *hlmDialogPortal="let ctx"
     [showCloseButton]="false"
-    class="relative max-h-[90vh] w-[calc(100vw-2rem)] gap-0 overflow-x-hidden overflow-y-auto rounded-2xl border border-gold bg-[#640007] p-0 text-white shadow-2xl sm:max-w-lg"
+    class="border-gold relative max-h-[90vh] w-[calc(100vw-2rem)] gap-0 overflow-x-hidden overflow-y-auto rounded-2xl border bg-[#640007] p-0 text-white shadow-2xl sm:max-w-lg"
   >
     <!--close btn-->
     <button
@@ -18,14 +18,14 @@
       size="icon-sm"
       hlmDialogClose
       aria-label="Close dialog"
-      class="absolute right-4 top-4 z-20 grid place-items-center rounded-full border border-gold/60 bg-[#9c000a] text-xl leading-none text-gold transition-colors hover:bg-gold hover:text-[#3f0d12] focus-visible:outline-2 focus-visible:outline-gold"
+      class="border-gold/60 text-gold hover:bg-gold focus-visible:outline-gold absolute top-4 right-4 z-20 grid place-items-center rounded-full border bg-[#9c000a] text-xl leading-none transition-colors hover:text-[#3f0d12] focus-visible:outline-2"
     >
       <ng-icon name="lucideX" />
     </button>
 
     <div class="p-5 sm:p-6">
       <hlm-dialog-header class="pr-10 text-left">
-        <h3 hlmDialogTitle class="font-[lobster] text-3xl text-gold sm:text-4xl">
+        <h3 hlmDialogTitle class="text-gold font-[lobster] text-3xl sm:text-4xl">
           {{ food().name }}
         </h3>
       </hlm-dialog-header>
@@ -49,18 +49,18 @@
             @if (selectedFoodVariant().images.length > 1) {
               <button
                 hlm-carousel-previous
-                class="start-2! z-10 border-gold bg-[#640007]/90 text-gold hover:bg-gold hover:text-[#3f0d12]"
+                class="border-gold text-gold hover:bg-gold start-2! z-10 bg-[#640007]/90 hover:text-[#3f0d12]"
               ></button>
 
               <button
                 hlm-carousel-next
-                class="end-2! z-10 border-gold bg-[#640007]/90 text-gold hover:bg-gold hover:text-[#3f0d12]"
+                class="border-gold text-gold hover:bg-gold end-2! z-10 bg-[#640007]/90 hover:text-[#3f0d12]"
               ></button>
             }
           </hlm-carousel>
         } @else {
           <div
-            class="grid aspect-video place-items-center rounded-lg bg-[#7A1E24] text-sm font-medium text-gold/80"
+            class="text-gold/80 grid aspect-video place-items-center rounded-lg bg-[#7A1E24] text-sm font-medium"
           >
             Photo coming soon
           </div>
@@ -68,20 +68,20 @@
       </div>
 
       <div
-        class="mt-5 flex items-center justify-between gap-4 rounded-xl border border-gold/40 bg-[#9c000a] px-4 py-3"
+        class="border-gold/40 mt-5 flex items-center justify-between gap-4 rounded-xl border bg-[#9c000a] px-4 py-3"
       >
         <div>
-          <p class="text-xs font-semibold uppercase tracking-wide text-white/65">Serving</p>
+          <p class="text-xs font-semibold tracking-wide text-white/65 uppercase">Serving</p>
           <p class="mt-1 text-sm font-medium text-white/85">
             {{ selectedFoodVariant().servingDescription }}
           </p>
         </div>
-        <p class="shrink-0 font-[lobster] text-2xl text-gold">₱{{ selectedFoodVariant().price }}</p>
+        <p class="text-gold shrink-0 font-[lobster] text-2xl">₱{{ selectedFoodVariant().price }}</p>
       </div>
 
       @if (availableSizes().length > 0) {
         <fieldset class="mt-5 min-w-0">
-          <legend class="mb-2 text-sm font-semibold text-gold">Available sizes</legend>
+          <legend class="text-gold mb-2 text-sm font-semibold">Available sizes</legend>
 
           <div class="flex flex-wrap gap-2">
             @for (size of availableSizes(); track size) {
@@ -89,7 +89,7 @@
                 type="button"
                 [attr.data-selected]="selectedSize() === size"
                 [attr.aria-pressed]="selectedSize() === size"
-                class="rounded-full border border-gold/50 bg-[#7A1E24] px-4 py-2 text-sm font-semibold text-white/85 transition-colors hover:border-gold hover:text-gold data-[selected=true]:border-gold data-[selected=true]:bg-gold data-[selected=true]:text-[#3f0d12]"
+                class="border-gold/50 hover:border-gold hover:text-gold data-[selected=true]:border-gold data-[selected=true]:bg-gold rounded-full border bg-[#7A1E24] px-4 py-2 text-sm font-semibold text-white/85 transition-colors data-[selected=true]:text-[#3f0d12]"
                 (click)="onChangeSize(size)"
               >
                 {{ size | titlecase }}

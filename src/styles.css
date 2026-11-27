@@ -94,3 +94,26 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Animation on ach section scrolls into view. */
+[appScrollReveal] > section {
+  position: relative;
+  isolation: isolate;
+}
+
+[appScrollReveal] > section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background-color: #26090d; /* Change this to your animation color */
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 600ms ease;
+}
+
+[appScrollReveal].is-visible > section::before {
+  opacity: 0;
+}
+/*----------------------------------------------*/
