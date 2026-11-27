@@ -1,7 +1,8 @@
-<section class="bg-[#7A1E24] text-white">
-  <article class="bg-[#640007] pt-14 sm:pt-24 lg:pt-24">
+<section id="menu" aria-labelledby="menu-title" class="bg-[#7A1E24] text-white">
+  <article class="bg-[#640007] pt-14 pb-14 sm:pt-24 sm:pb-24 lg:pt-24 lg:pb-24">
     <div class="flex flex-col items-center">
       <h2
+        id="menu-title"
         class="font-[lobster] text-gold text-3xl font-normal leading-tight sm:text-5xl lg:text-6xl"
       >
         Our Siomai Menu
@@ -56,33 +57,7 @@
         class="grid justify-center gap-8 pt-12 grid-cols-[repeat(auto-fit,minmax(16rem,20rem))]"
       >
         @for (meal_set of meal_sets; track meal_set.id) {
-          <button
-            class="block w-full max-w-[20rem] cursor-pointer border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-gold"
-          >
-            <app-food-item-card [food]="meal_set" />
-          </button>
-
-          <hlm-dialog>
-            <button
-              hlmDialogTrigger
-              class="block w-full max-w-[20rem] cursor-pointer border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-gold"
-            >
-              <app-food-item-card [food]="meal_set" />
-            </button>
-
-            <hlm-dialog-content *hlmDialogPortal="let ctx" class="sm:max-w-sm">
-              <hlm-dialog-header>
-                <h3 hlmDialogTitle>Sticky Footer</h3>
-                <p hlmDialogDescription>
-                  This dialog has a sticky footer that stays visible while the content scrolls.
-                </p>
-              </hlm-dialog-header>
-              <div class="no-scrollbar -mx-4 max-h-[50vh] overflow-y-auto px-4"></div>
-              <hlm-dialog-footer>
-                <button hlmBtn variant="outline" hlmDialogClose>Close</button>
-              </hlm-dialog-footer>
-            </hlm-dialog-content>
-          </hlm-dialog>
+          <app-food-item-details-dialog [food]="meal_set" />
         }
       </div>
 
@@ -92,11 +67,7 @@
         class="grid justify-center gap-8 pt-12 grid-cols-[repeat(auto-fit,minmax(16rem,20rem))]"
       >
         @for (specialty_siomai of specialty_siomais; track specialty_siomai.id) {
-          <button
-            class="block w-full max-w-[20rem] cursor-pointer border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-gold"
-          >
-            <app-food-item-card [food]="specialty_siomai" />
-          </button>
+          <app-food-item-details-dialog [food]="specialty_siomai" />
         }
       </div>
 
@@ -106,11 +77,7 @@
         class="grid justify-center gap-8 pt-12 grid-cols-[repeat(auto-fit,minmax(16rem,20rem))]"
       >
         @for (regular_siomai of regular_siomais; track regular_siomai.id) {
-          <button
-            class="block w-full max-w-[20rem] cursor-pointer border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-gold"
-          >
-            <app-food-item-card [food]="regular_siomai" />
-          </button>
+          <app-food-item-details-dialog [food]="regular_siomai" />
         }
       </div>
 
@@ -120,11 +87,7 @@
         class="grid justify-center gap-8 pt-12 grid-cols-[repeat(auto-fit,minmax(16rem,20rem))]"
       >
         @for (rice of rices; track rice.id) {
-          <button
-            class="block w-full max-w-[20rem] cursor-pointer border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-gold"
-          >
-            <app-food-item-card [food]="rice" />
-          </button>
+          <app-food-item-details-dialog [food]="rice" />
         }
       </div>
 
@@ -134,11 +97,7 @@
         class="grid justify-center gap-8 pt-12 grid-cols-[repeat(auto-fit,minmax(16rem,20rem))]"
       >
         @for (drink of drinks; track drink.id) {
-          <button
-            class="block w-full max-w-[20rem] cursor-pointer border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-gold"
-          >
-            <app-food-item-card [food]="drink" />
-          </button>
+          <app-food-item-details-dialog [food]="drink" />
         }
       </div>
     </hlm-tabs>

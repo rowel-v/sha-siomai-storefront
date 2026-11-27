@@ -5,10 +5,11 @@ import { HlmTabsImports } from '@spartan-ng/helm/tabs';
 import { FoodItem, foodItemsData } from './food-data';
 import { FoodItemCard } from './food-item-details-dialog/food-item-card/food-item-card';
 import { HlmDialogImports } from '@spartan-ng/helm/dialog';
+import { FoodItemDetailsDialog } from './food-item-details-dialog/food-item-details-dialog';
 
 @Component({
   selector: 'app-food-menu',
-  imports: [HlmTabsImports, HlmButtonImports, HlmCardImports, FoodItemCard, HlmDialogImports],
+  imports: [HlmTabsImports, HlmButtonImports, HlmCardImports, FoodItemCard, HlmDialogImports, FoodItemDetailsDialog],
   templateUrl: './food-menu.html',
   styles: ``,
 })
