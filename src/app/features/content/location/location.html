@@ -17,7 +17,7 @@
       </p>
 
       <a
-        href="https://maps.app.goo.gl/hcmjkZ1g46zgf1TJ7?g_st=ac&fbclid=IwZXh0bgNhZW0CMTAAcGRvZgVicmlkETF0ZmNOT3BuczZ1TkVsUzNWc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABH-SHcZeRkyWxbHaLqbDPEAP3W5B4_Buo48llPeau9KTQ4Hu49MoPnyfbQhRt_aem_eOa7dlH4tcTkOjaD-1asgQ"
+        [href]="shaInfo.location"
         target="_blank"
         rel="noopener noreferrer"
         class="bg-gold focus-visible:outline-gold mt-7 inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold text-[#3f0d12] transition-colors hover:bg-[#ffd16a] focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -41,8 +41,8 @@
           </div>
 
           <address class="mt-3 space-y-1 text-sm leading-6 not-italic">
-            <span class="block font-semibold text-white/80">PH1-G Kasiglahan</span>
-            <span class="block text-white/70">San Jose, Rodriguez, Rizal</span>
+            <span class="block font-semibold text-white/80"> {{ location1 }}</span>
+            <span class="block text-white/70">{{ location2 }}</span>
           </address>
         </div>
 

@@ -13,6 +13,4 @@ import { ScrollReveal } from './directives/animations/scroll-reveal';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {
-  protected readonly title = signal('sha-siomai-storefront');
-}
+export class App {}

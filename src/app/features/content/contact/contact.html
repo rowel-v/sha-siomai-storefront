@@ -40,7 +40,7 @@
         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <!--facebook-->
           <a
-            href="https://www.messenger.com/t/61587267627672"
+            [href]="shaInfo.facebookLink"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Visit Big siomai ni Sha on Facebook"
@@ -90,7 +90,7 @@
               <span
                 class="group-hover:text-gold mt-1 block truncate text-sm font-semibold text-white transition-colors"
               >
-                09677 447 738
+                {{ shaInfo.contactNumber }}
               </span>
             </span>
             <span

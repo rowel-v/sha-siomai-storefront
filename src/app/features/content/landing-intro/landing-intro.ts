@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ShaInfoService } from '../../../services/sha-info-service';
 
 @Component({
   selector: 'app-landing-intro',
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   templateUrl: './landing-intro.html',
   styles: ``,
 })
-export class LandingIntro {}
+export class LandingIntro {
+  shaInfo = inject(ShaInfoService);
+}

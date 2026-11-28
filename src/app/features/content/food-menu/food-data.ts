@@ -29,7 +29,7 @@ const set1: FoodItem = {
   category: 'MEAL_SETS',
   variants: [
     {
-      servingDescription: '1 cup Java Rice + 8pcs Big Siomai',
+      servingDescription: '1 cup Java Rice + 8pcs Big Pork Siomai',
       images: [],
       price: 100,
       available: true,
@@ -44,7 +44,7 @@ const set2: FoodItem = {
   category: 'MEAL_SETS',
   variants: [
     {
-      servingDescription: '10 pcs Big Siomai',
+      servingDescription: '10 pcs Big Pork Siomai',
       images: [],
       price: 100,
       available: true,
@@ -59,7 +59,7 @@ const set3: FoodItem = {
   category: 'MEAL_SETS',
   variants: [
     {
-      servingDescription: '1 cup Java Rice + 3pcs Big Siomai',
+      servingDescription: '1 cup Java Rice + 3pcs Big Pork Siomai',
       images: [],
       price: 45,
       available: true,
