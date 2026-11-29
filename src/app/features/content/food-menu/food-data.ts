@@ -1,4 +1,4 @@
-type FoodCategories = 'MEAL_SETS' | 'SPECIALTY_SIOMAI' | 'REGULAR_SIOMAI' | 'RICE' | 'DRINKS';
+type FoodCategories = 'MEAL_SETS' | 'SPECIALTY_SIOMAI' | 'REGULAR_SIOMAI' | 'RICES' | 'DRINKS';
 
 type FoodSize = 'SMALL' | 'MEDIUM' | 'LARGE';
 
@@ -22,181 +22,176 @@ interface FoodItem {
   isPopular?: boolean;
 }
 
-// -----------------MEAL-SETS-------------------
-const set1: FoodItem = {
-  id: 1,
-  name: 'Set 1',
-  category: 'MEAL_SETS',
-  variants: [
+const foods = {
+  MEAL_SETS: [
     {
-      servingDescription: '1 cup Java Rice + 8pcs Big Pork Siomai',
-      images: [],
-      price: 100,
-      available: true,
-    },
-  ],
-  isPopular: true,
-};
-
-const set2: FoodItem = {
-  id: 2,
-  name: 'Set 2',
-  category: 'MEAL_SETS',
-  variants: [
-    {
-      servingDescription: '10 pcs Big Pork Siomai',
-      images: [],
-      price: 100,
-      available: true,
-    },
-  ],
-  isPopular: true,
-};
-
-const set3: FoodItem = {
-  id: 3,
-  name: 'Set 3',
-  category: 'MEAL_SETS',
-  variants: [
-    {
-      servingDescription: '1 cup Java Rice + 3pcs Big Pork Siomai',
-      images: [],
-      price: 45,
-      available: true,
-    },
-  ],
-  isPopular: true,
-};
-
-// -----------------SPECIALTY-SIOMAI-------------------
-const japaneseSiomai: FoodItem = {
-  id: 4,
-  name: 'Big Japanese Siomai',
-  category: 'SPECIALTY_SIOMAI',
-  variants: [
-    {
-      servingDescription: '1 pc',
-      images: [
-        'food-menu/japanese-siomai/japanese_siomai_1.jpg',
-        'food-menu/japanese-siomai/japanese_siomai_2.jpg',
-        'food-menu/japanese-siomai/japanese_siomai_3.jpg',
+      id: 1,
+      name: 'Set 1',
+      category: 'MEAL_SETS',
+      variants: [
+        {
+          servingDescription: '1 cup Java Rice + 8pcs Big Pork Siomai',
+          images: [],
+          price: 100,
+          available: true,
+        },
       ],
-      price: 12,
-      available: true,
+      isPopular: true,
     },
-  ],
-  isPopular: true,
-};
 
-const bigChickenSiomai: FoodItem = {
-  id: 5,
-  name: 'Big Chicken Siomai',
-  category: 'SPECIALTY_SIOMAI',
-  variants: [
     {
-      servingDescription: '1 pc',
-      images: [
-        'food-menu/big-chicken-siomai/big_chicken_siomai_1.jpg',
-        'food-menu/big-chicken-siomai/big_chicken_siomai_2.jpg',
-        'food-menu/big-chicken-siomai/big_chicken_siomai_3.jpg',
+      id: 2,
+      name: 'Set 2',
+      category: 'MEAL_SETS',
+      variants: [
+        {
+          servingDescription: '10 pcs Big Pork Siomai',
+          images: [],
+          price: 100,
+          available: true,
+        },
       ],
-      price: 10,
-      available: true,
+      isPopular: true,
     },
-  ],
-  isPopular: true,
-};
 
-// -----------------REGULAR-SIOMAI-------------------
-const bigPorkSiomai: FoodItem = {
-  id: 6,
-  name: 'Big Pork Siomai',
-  category: 'REGULAR_SIOMAI',
-  variants: [
     {
-      servingDescription: '1 pc',
-      images: [
-        'food-menu/big-pork-siomai/big_pork_siomai_1.jpg',
-        'food-menu/big-pork-siomai/big_pork_siomai_2.jpg',
-        'food-menu/big-pork-siomai/big_pork_siomai_3.jpg',
+      id: 3,
+      name: 'Set 3',
+      category: 'MEAL_SETS',
+      variants: [
+        {
+          servingDescription: '1 cup Java Rice + 3pcs Big Pork Siomai',
+          images: [],
+          price: 45,
+          available: true,
+        },
       ],
-      price: 10,
-      available: true,
+      isPopular: true,
     },
   ],
-  isPopular: true,
-};
 
-const dimsumSiomai: FoodItem = {
-  id: 7,
-  name: 'Dimsum Siomai',
-  category: 'REGULAR_SIOMAI',
-  variants: [
+  SPECIALTY_SIOMAI: [
     {
-      servingDescription: '1 pc',
-      images: [
-        'food-menu/dimsum-siomai/dimsum_siomai_1.jpg',
-        'food-menu/dimsum-siomai/dimsum_siomai_2.jpg',
-        'food-menu/dimsum-siomai/dimsum_siomai_3.jpg',
+      id: 4,
+      name: 'Big Japanese Siomai',
+      category: 'SPECIALTY_SIOMAI',
+      variants: [
+        {
+          servingDescription: '1 pc',
+          images: [
+            'food-menu/japanese-siomai/japanese_siomai_1.jpg',
+            'food-menu/japanese-siomai/japanese_siomai_2.jpg',
+            'food-menu/japanese-siomai/japanese_siomai_3.jpg',
+          ],
+          price: 12,
+          available: true,
+        },
       ],
-      price: 5,
-      available: true,
+      isPopular: true,
+    },
+
+    {
+      id: 5,
+      name: 'Big Chicken Siomai',
+      category: 'SPECIALTY_SIOMAI',
+      variants: [
+        {
+          servingDescription: '1 pc',
+          images: [
+            'food-menu/big-chicken-siomai/big_chicken_siomai_1.jpg',
+            'food-menu/big-chicken-siomai/big_chicken_siomai_2.jpg',
+            'food-menu/big-chicken-siomai/big_chicken_siomai_3.jpg',
+          ],
+          price: 10,
+          available: true,
+        },
+      ],
+      isPopular: true,
     },
   ],
-  isPopular: true,
-};
 
-// -----------------RICE-------------------
-const javaRice: FoodItem = {
-  id: 8,
-  name: 'Java Rice',
-  category: 'RICE',
-  variants: [
+  REGULAR_SIOMAI: [
     {
-      servingDescription: '1 cup',
-      images: [],
-      price: 15,
-      available: true,
+      id: 6,
+      name: 'Big Pork Siomai',
+      category: 'REGULAR_SIOMAI',
+      variants: [
+        {
+          servingDescription: '1 pc',
+          images: [
+            'food-menu/big-pork-siomai/big_pork_siomai_1.jpg',
+            'food-menu/big-pork-siomai/big_pork_siomai_2.jpg',
+            'food-menu/big-pork-siomai/big_pork_siomai_3.jpg',
+          ],
+          price: 10,
+          available: true,
+        },
+      ],
+      isPopular: true,
+    },
+
+    {
+      id: 7,
+      name: 'Dimsum Siomai',
+      category: 'REGULAR_SIOMAI',
+      variants: [
+        {
+          servingDescription: '1 pc',
+          images: [
+            'food-menu/dimsum-siomai/dimsum_siomai_1.jpg',
+            'food-menu/dimsum-siomai/dimsum_siomai_2.jpg',
+            'food-menu/dimsum-siomai/dimsum_siomai_3.jpg',
+          ],
+          price: 5,
+          available: true,
+        },
+      ],
+      isPopular: true,
     },
   ],
-  isPopular: true,
-};
 
-// -----------------DRINKS-------------------
-const palamig: FoodItem = {
-  id: 9,
-  name: 'Palamig',
-  category: 'DRINKS',
-  variants: [
+  RICES: [
     {
-      size: 'SMALL',
-      servingDescription: 'Small',
-      images: [],
-      price: 5,
-      available: true,
-    },
-    {
-      size: 'LARGE',
-      servingDescription: 'Large',
-      images: [],
-      price: 10,
-      available: true,
+      id: 8,
+      name: 'Java Rice',
+      category: 'RICES',
+      variants: [
+        {
+          servingDescription: '1 cup',
+          images: [],
+          price: 15,
+          available: true,
+        },
+      ],
+      isPopular: true,
     },
   ],
-  isPopular: true,
-};
 
-const foodItemsData: FoodItem[] = [
-  set1,
-  set2,
-  set3,
-  japaneseSiomai,
-  bigChickenSiomai,
-  bigPorkSiomai,
-  dimsumSiomai,
-  javaRice,
-  palamig,
-];
+  DRINKS: [
+    {
+      id: 9,
+      name: 'Palamig',
+      category: 'DRINKS',
+      variants: [
+        {
+          size: 'SMALL',
+          servingDescription: 'Small',
+          images: [],
+          price: 5,
+          available: true,
+        },
+        {
+          size: 'LARGE',
+          servingDescription: 'Large',
+          images: [],
+          price: 10,
+          available: true,
+        },
+      ],
+      isPopular: true,
+    },
+  ],
+} satisfies Record<FoodCategories, FoodItem[]>;
 
-export type { FoodCategories, FoodSize, FoodItem, FoodVariant };
-export { foodItemsData };
+export type { FoodItem, FoodSize, FoodVariant };
+export { foods };
