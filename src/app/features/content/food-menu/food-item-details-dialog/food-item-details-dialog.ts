@@ -1,7 +1,7 @@
 import { Component, computed, input, linkedSignal, Signal, WritableSignal } from '@angular/core';
 import { HlmDialogImports } from '@spartan-ng/helm/dialog';
 import { FoodItemCard } from './food-item-card/food-item-card';
-import { FoodItem, FoodSize, FoodVariant } from '../food-data';
+import { FoodItem, FoodVariant, isSizedVariant, Pricing, SizeSelection, startingPriceOf } from '../food-data';
 import { HlmCarouselImports } from '@spartan-ng/helm/carousel';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { TitleCasePipe } from '@angular/common';
@@ -19,32 +19,51 @@ import { lucideX } from '@ng-icons/lucide';
     NgIcon,
   ],
   templateUrl: './food-item-details-dialog.html',
-  styles: ``,
   providers: [provideIcons({ lucideX })],
 })
 export class FoodItemDetailsDialog {
   food = input.required<FoodItem>();
 
-  // Collect the size labels defined on this food item's variants.
-  protected availableSizes: Signal<FoodSize[]> = computed(() =>
-    this.food()
-      .variants.map((variant) => variant.size)
-      .filter((size) => size !== undefined),
+  // inside the class, next to the other fields
+protected readonly priceOf = startingPriceOf;
+protected readonly isSizedRow = isSizedVariant;
+
+  protected availableVariants: Signal<FoodVariant[]> = computed(() => this.food().variants);
+
+  // Resets to the item's default variant when the food input changes.
+  protected selectedVariant: WritableSignal<FoodVariant> = linkedSignal(
+    () => this.food().defaultVariant,
   );
 
-  // Default to the first size option and update if the food's size options change.
-  protected selectedSize: WritableSignal<FoodSize> = linkedSignal<FoodSize>(
-    () => this.availableSizes()[0]!,
+  protected isSized: Signal<boolean> = computed(() => isSizedVariant(this.selectedVariant()));
+
+  // Sizes of the selected variant, or an empty list for single-price variants.
+  protected availableSizes: Signal<SizeSelection[]> = computed(() => {
+    const variant = this.selectedVariant();
+    return isSizedVariant(variant) ? variant.sizes.map((s) => s.size) : [];
+  });
+
+  // Defaults to the first size whenever the selected variant changes.
+  protected selectedSize: WritableSignal<SizeSelection | null> = linkedSignal(
+    () => this.availableSizes().at(0) ?? null,
   );
 
-  // Find the variant that matches the currently selected size.
-  protected selectedFoodVariant: Signal<FoodVariant> = computed(() =>
-    this.food().variants.find((variant) => variant.size === this.selectedSize())!,
-  );
+  // Price and images for what the user is looking at right now.
+  protected selectedPricing: Signal<Pricing> = computed(() => {
+    const variant = this.selectedVariant();
 
-  onChangeSize(size: FoodSize) {
-    if (this.selectedSize() !== size) {
-      this.selectedSize.set(size);
-    }
+    if (!isSizedVariant(variant)) return variant;
+
+    return variant.sizes.find((s) => s.size === this.selectedSize()) ?? variant.sizes[0];
+  });
+
+  protected onChangeSelectedVariant(index: number): void {
+    const variant = this.availableVariants().at(index);
+    if (variant) this.selectedVariant.set(variant);
+  }
+
+  protected onChangeSelectedSize(index: number): void {
+    const size = this.availableSizes().at(index);
+    if (size) this.selectedSize.set(size);
   }
 }
