@@ -12,6 +12,7 @@
     [showCloseButton]="false"
     class="border-gold relative max-h-[90vh] w-[calc(100vw-2rem)] gap-0 overflow-x-hidden overflow-y-auto rounded-2xl border bg-[#640007] p-0 text-white shadow-2xl sm:max-w-lg"
   >
+    <!--close btn-->
     <button
       hlmBtn
       size="icon-sm"
@@ -30,25 +31,29 @@
       </hlm-dialog-header>
 
       <div class="mt-5 rounded-xl bg-[#9c000a] shadow-md">
-        @if (selectedPricing().images.length > 0) {
+        @if (selectedFoodVariant().foodVariant.images.length > 0) {
           <hlm-carousel class="mx-auto w-full max-w-sm" [attr.aria-label]="food().name + ' photos'">
             <hlm-carousel-content>
-              @for (src of selectedPricing().images; track $index) {
+              @for (foodImageSrc of selectedFoodVariant().foodVariant.images; track $index) {
                 <hlm-carousel-item>
                   <img
-                    [src]="src"
-                    [alt]="food().name + ' ' + ($index + 1)"
+                    [ngSrc]="foodImageSrc"
+                    width="1200"
+                    height="600"
+                    [alt]="food().name + ($index + 1)"
                     class="aspect-video w-full rounded-lg object-cover"
                   />
                 </hlm-carousel-item>
               }
             </hlm-carousel-content>
 
-            @if (selectedPricing().images.length > 1) {
+            <!-- show carousel arrows only when the selected variant has multiple images. -->
+            @if (selectedFoodVariant().foodVariant.images.length > 1) {
               <button
                 hlm-carousel-previous
                 class="border-gold text-gold hover:bg-gold start-2! z-10 bg-[#640007]/90 hover:text-[#3f0d12]"
               ></button>
+
               <button
                 hlm-carousel-next
                 class="border-gold text-gold hover:bg-gold end-2! z-10 bg-[#640007]/90 hover:text-[#3f0d12]"
@@ -61,63 +66,38 @@
           >
             Photo coming soon
           </div>
+          á
         }
       </div>
 
-      @if (availableVariants().length >= 1) {
-        <p class="mt-5 mb-3 text-xs font-semibold tracking-wide text-white/65 uppercase">
-          Serving Options
-        </p>
+      <p class="mt-5 mb-3 text-xs font-semibold tracking-wide text-white/65 uppercase">
+        Serving Options
+      </p>
 
-        <div class="mt-2 flex flex-col gap-3">
-          @for (variant of availableVariants(); track $index) {
-            <button
-              type="button"
-              [attr.aria-pressed]="selectedVariant() === variant"
-              [attr.data-selected]="selectedVariant() === variant"
-              [disabled]="!variant.available"
-              class="group border-gold/40 data-[selected=true]:border-gold data-[selected=true]:bg-gold data-[selected=true]:hover:bg-gold focus-visible:outline-gold flex w-full items-center justify-between gap-4 rounded-xl border bg-[#9c000a] px-4 py-3 text-left shadow-md transition-colors hover:bg-[#7A1E24] focus-visible:outline-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
-              (click)="onChangeSelectedVariant($index)"
+      <div class="mt-2 flex flex-col gap-3">
+        @for (variant of food().variants; track $index) {
+          <button
+            type="button"
+            [attr.aria-pressed]="selectedFoodVariant().foodVariant === variant"
+            [attr.data-selected]="selectedFoodVariant().foodVariant === variant"
+            [disabled]="!variant.available"
+            class="group border-gold/40 data-[selected=true]:border-gold data-[selected=true]:bg-gold data-[selected=true]:hover:bg-gold focus-visible:outline-gold flex w-full items-center justify-between gap-4 rounded-xl border bg-[#9c000a] px-4 py-3 text-left shadow-md transition-colors hover:bg-[#7A1E24] focus-visible:outline-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
+            (click)="onChangeSelectedFoodVariant($index)"
+          >
+            <span
+              class="text-md font-serif text-white/85 group-hover:text-white group-data-[selected=true]:text-[#3f0d12]"
             >
-              <span
-                class="text-md font-serif text-white/85 group-hover:text-white group-data-[selected=true]:text-[#3f0d12]"
-              >
-                {{ variant.servingDescription }}
-              </span>
+              {{ variant.servingDescription }}
+            </span>
 
-              <span
-                class="text-gold shrink-0 font-[lobster] text-2xl group-data-[selected=true]:text-[#3f0d12]"
-              >
-                {{ isSizedRow(variant) ? 'from ' : '' }}₱{{ priceOf(variant) }}
-              </span>
-            </button>
-          }
-        </div>
-      }
-
-      @if (isSized()) {
-        <fieldset class="mt-5 min-w-0">
-          <legend class="text-gold mb-2 text-sm font-semibold">Available sizes</legend>
-
-          <div class="flex flex-wrap gap-2">
-            @for (size of availableSizes(); track $index) {
-              <button
-                type="button"
-                [attr.data-selected]="selectedSize() === size"
-                [attr.aria-pressed]="selectedSize() === size"
-                class="border-gold/50 hover:border-gold hover:text-gold data-[selected=true]:border-gold data-[selected=true]:bg-gold rounded-full border bg-[#7A1E24] px-4 py-2 text-sm font-semibold text-white/85 transition-colors data-[selected=true]:text-[#3f0d12]"
-                (click)="onChangeSelectedSize($index)"
-              >
-                {{ size | titlecase }}
-              </button>
-            }
-          </div>
-        </fieldset>
-      }
-
-      @if (selectedVariant().available === false) {
-        <p class="mt-5 text-sm font-semibold text-white/70">Currently unavailable</p>
-      }
+            <span
+              class="text-gold shrink-0 font-[lobster] text-2xl group-data-[selected=true]:text-[#3f0d12]"
+            >
+              ₱{{ variant.price }}
+            </span>
+          </button>
+        }
+      </div>
     </div>
   </hlm-dialog-content>
 </hlm-dialog>

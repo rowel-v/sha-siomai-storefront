@@ -56,7 +56,7 @@
         hlmTabsContent="meal-sets"
         class="grid grid-cols-[repeat(auto-fit,minmax(16rem,20rem))] justify-center gap-8 pt-12"
       >
-        @for (meal_set of meal_sets; track meal_set.id) {
+        @for (meal_set of meal_sets; track $index) {
           <app-food-item-details-dialog [food]="meal_set" />
         }
       </div>
@@ -66,7 +66,7 @@
         hlmTabsContent="specialty-siomai"
         class="grid grid-cols-[repeat(auto-fit,minmax(16rem,20rem))] justify-center gap-8 pt-12"
       >
-        @for (specialty_siomai of specialty_siomais; track specialty_siomai.id) {
+        @for (specialty_siomai of specialty_siomais; track $index) {
           <app-food-item-details-dialog [food]="specialty_siomai" />
         }
       </div>
@@ -76,7 +76,7 @@
         hlmTabsContent="regular-siomai"
         class="grid grid-cols-[repeat(auto-fit,minmax(16rem,20rem))] justify-center gap-8 pt-12"
       >
-        @for (regular_siomai of regular_siomais; track regular_siomai.id) {
+        @for (regular_siomai of regular_siomais; track $index) {
           <app-food-item-details-dialog [food]="regular_siomai" />
         }
       </div>
@@ -86,7 +86,7 @@
         hlmTabsContent="rice"
         class="grid grid-cols-[repeat(auto-fit,minmax(16rem,20rem))] justify-center gap-8 pt-12"
       >
-        @for (rice of rices; track rice.id) {
+        @for (rice of rices; track $index) {
           <app-food-item-details-dialog [food]="rice" />
         }
       </div>
@@ -96,7 +96,7 @@
         hlmTabsContent="drinks"
         class="grid grid-cols-[repeat(auto-fit,minmax(16rem,20rem))] justify-center gap-8 pt-12"
       >
-        @for (drink of drinks; track drink.id) {
+        @for (drink of drinks; track $index) {
           <app-food-item-details-dialog [food]="drink" />
         }
       </div>
