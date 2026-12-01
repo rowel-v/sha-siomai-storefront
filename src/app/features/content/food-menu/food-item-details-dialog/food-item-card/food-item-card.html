@@ -1,9 +1,12 @@
 <hlm-card
   class="border-gold relative mx-auto w-full max-w-[16rem] gap-1! border bg-[#640007] pt-0! pb-0! transition-transform hover:scale-[1.02] active:scale-[1.02] sm:max-w-sm"
 >
-  @if (food().defaultPricing.images.length > 0) {
+  @if (food().variants[0].images.length > 0) {
     <img
-      [src]="food().defaultPricing.images[0]"
+      [ngSrc]="food().variants[0].images[0]"
+      width="1200"
+      height="600"
+      priority
       [alt]="food().name"
       class="relative aspect-video w-full object-cover"
     />
@@ -20,7 +23,7 @@
       class="text-gold flex w-full items-center justify-center gap-4 font-[lobster] text-lg font-medium sm:text-[22px]"
     >
       <span> {{ food().name }}</span>
-      <span>₱{{ food().defaultPricing.price }} </span>
+      <span>₱{{ food().variants[0].price }} </span>
     </div>
   </hlm-card-footer>
 </hlm-card>
