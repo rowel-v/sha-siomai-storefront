@@ -26,7 +26,7 @@ const foods = {
       variants: [
         {
           servingDescription: '1 cup Java Rice + 4pcs Dimsum Siomai',
-          images: ['/food-menu/meal-sets/set1/set1-1.jpg', '/food-menu/meal-sets/set1/set1-2.jpg'],
+          images: ['/food-menu/meal-sets/set1/set1-1.webp', '/food-menu/meal-sets/set1/set1-2.webp'],
           price: 35,
           available: true,
         },
@@ -40,15 +40,15 @@ const foods = {
       variants: [
         {
           servingDescription: '1 cup Java Rice + 3pcs Big Pork Siomai',
-          images: ['/food-menu/meal-sets/set2/serving1/set2-1.jpg'],
+          images: ['/food-menu/meal-sets/set2/serving1/set2-1.webp'],
           price: 45,
           available: true,
         },
         {
           servingDescription: '1 cup Java Rice + 3pcs Big Chicken Siomai',
           images: [
-            '/food-menu/meal-sets/set2/serving2/set2-1.jpg',
-            '/food-menu/meal-sets/set2/serving2/set2-2.jpg',
+            '/food-menu/meal-sets/set2/serving2/set2-1.webp',
+            '/food-menu/meal-sets/set2/serving2/set2-2.webp',
           ],
           price: 45,
           available: true,
@@ -63,7 +63,7 @@ const foods = {
       variants: [
         {
           servingDescription: '1 cup Java Rice + 3pcs Big Japanese Siomai',
-          images: ['/food-menu/meal-sets/set3/set1-1.jpg', '/food-menu/meal-sets/set3/set1-2.jpg'],
+          images: ['/food-menu/meal-sets/set3/set1-1.webp', '/food-menu/meal-sets/set3/set1-2.webp'],
           price: 55,
           available: true,
         },
@@ -78,7 +78,7 @@ const foods = {
         {
           servingDescription:
             '1 cup Java Rice + 1pc Big pork + 1pc Big Chicken + 1pc Big Japanese + 2pcs Dimsum + sagot gulaman',
-          images: ['/food-menu/meal-sets/set4/set1-1.jpg'],
+          images: ['/food-menu/meal-sets/set4/set1-1.webp'],
           price: 70,
           available: true,
         },
@@ -95,9 +95,9 @@ const foods = {
         {
           servingDescription: '1pc Big Japanese Siomai',
           images: [
-            '/food-menu/specialty-siomai/japanese-siomai/japanese_siomai_1.jpg',
-            '/food-menu/specialty-siomai/japanese-siomai/japanese_siomai_2.jpg',
-            '/food-menu/specialty-siomai/japanese-siomai/japanese_siomai_3.jpg',
+            '/food-menu/specialty-siomai/japanese-siomai/japanese_siomai_1.webp',
+            '/food-menu/specialty-siomai/japanese-siomai/japanese_siomai_2.webp',
+            '/food-menu/specialty-siomai/japanese-siomai/japanese_siomai_3.webp',
           ],
           price: 12,
           available: true,
@@ -113,9 +113,9 @@ const foods = {
         {
           servingDescription: '1pc Big Chicken Siomai',
           images: [
-            '/food-menu/specialty-siomai/big-chicken-siomai/big_chicken_siomai_1.jpg',
-            '/food-menu/specialty-siomai/big-chicken-siomai/big_chicken_siomai_2.jpg',
-            '/food-menu/specialty-siomai/big-chicken-siomai/big_chicken_siomai_3.jpg',
+            '/food-menu/specialty-siomai/big-chicken-siomai/big_chicken_siomai_1.webp',
+            '/food-menu/specialty-siomai/big-chicken-siomai/big_chicken_siomai_2.webp',
+            '/food-menu/specialty-siomai/big-chicken-siomai/big_chicken_siomai_3.webp',
           ],
           price: 10,
           available: true,
@@ -133,9 +133,9 @@ const foods = {
         {
           servingDescription: '1 pc Big Pork Siomai',
           images: [
-            '/food-menu/regular-siomai/big-pork-siomai/big_pork_siomai_1.jpg',
-            '/food-menu/regular-siomai/big-pork-siomai/big_pork_siomai_2.jpg',
-            '/food-menu/regular-siomai/big-pork-siomai/big_pork_siomai_3.jpg',
+            '/food-menu/regular-siomai/big-pork-siomai/big_pork_siomai_1.webp',
+            '/food-menu/regular-siomai/big-pork-siomai/big_pork_siomai_2.webp',
+            '/food-menu/regular-siomai/big-pork-siomai/big_pork_siomai_3.webp',
           ],
           price: 10,
           available: true,
@@ -151,9 +151,9 @@ const foods = {
         {
           servingDescription: '1 pc Regular Siomai',
           images: [
-            '/food-menu/regular-siomai/dimsum-siomai/dimsum_siomai_1.jpg',
-            '/food-menu/regular-siomai/dimsum-siomai/dimsum_siomai_2.jpg',
-            '/food-menu/regular-siomai/dimsum-siomai/dimsum_siomai_3.jpg',
+            '/food-menu/regular-siomai/dimsum-siomai/dimsum_siomai_1.webp',
+            '/food-menu/regular-siomai/dimsum-siomai/dimsum_siomai_2.webp',
+            '/food-menu/regular-siomai/dimsum-siomai/dimsum_siomai_3.webp',
           ],
           price: 5,
           available: true,
@@ -170,7 +170,7 @@ const foods = {
       variants: [
         {
           servingDescription: '1 cup Java Rice',
-          images: ['/food-menu/rices/java-rice.jpg'],
+          images: ['/food-menu/rices/java-rice.webp'],
           price: 15,
           available: true,
         },
@@ -186,13 +186,13 @@ const foods = {
       variants: [
         {
           servingDescription: 'Small',
-          images: ['/food-menu/drinks/small.jpg'],
+          images: ['/food-menu/drinks/small.webp'],
           price: 5,
           available: true,
         },
         {
           servingDescription: 'Large',
-          images: ['/food-menu/drinks/large.jpg'],
+          images: ['/food-menu/drinks/large.webp'],
           price: 10,
           available: true,
         },
