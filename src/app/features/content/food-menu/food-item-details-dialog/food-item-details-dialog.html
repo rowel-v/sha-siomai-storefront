@@ -84,11 +84,32 @@
             class="group border-gold/40 data-[selected=true]:border-gold data-[selected=true]:bg-gold data-[selected=true]:hover:bg-gold focus-visible:outline-gold flex w-full items-center justify-between gap-4 rounded-xl border bg-[#9c000a] px-4 py-3 text-left shadow-md transition-colors hover:bg-[#7A1E24] focus-visible:outline-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
             (click)="onChangeSelectedFoodVariant($index)"
           >
-            <span
-              class="text-md font-serif text-white/85 group-hover:text-white group-data-[selected=true]:text-[#3f0d12]"
-            >
-              {{ variant.servingDescription }}
-            </span>
+            @if (food().name === 'Set 4') {
+              <!--Show line by line in mobile only-->
+              <span
+                class="text-md font-serif text-white/85 group-hover:text-white group-data-[selected=true]:text-[#3f0d12] md:hidden"
+              >
+                1 cup Java Rice + <br />
+                1pc Big pork + <br />
+                1pc Big Chicken + <br />
+                1pc Big Japanese +<br />
+                2pcs Dimsum +<br />
+                sagot gulaman
+              </span>
+
+              <!--default text layout on medium screen-->
+              <span
+                class="text-md hidden font-serif text-white/85 group-hover:text-white group-data-[selected=true]:text-[#3f0d12] md:block"
+              >
+                {{ variant.servingDescription }}
+              </span>
+            } @else {
+              <span
+                class="text-md font-serif text-white/85 group-hover:text-white group-data-[selected=true]:text-[#3f0d12]"
+              >
+                {{ variant.servingDescription }}
+              </span>
+            }
 
             <span
               class="text-gold shrink-0 font-[lobster] text-2xl group-data-[selected=true]:text-[#3f0d12]"

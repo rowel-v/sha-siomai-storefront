@@ -34,4 +34,8 @@ export class FoodItemDetailsDialog {
 
     this.selectedFoodVariant.set({ foodVariant: this.food().variants.at(index)!, index: index });
   }
+
+  debug(val: string) {
+    console.log(val);
+  }
 }
